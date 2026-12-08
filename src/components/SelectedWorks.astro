@@ -48,6 +48,8 @@ const otherProjects = publicProjects
           const images = project.data.visuals.filter((visual) => visual.type === 'image' && visual.src);
           const preview = images.find((visual) => (visual.width ?? 0) > (visual.height ?? 0)) ?? images[0];
           return (
+          <>
+          {project.data.slug === 'plataforma-multi-rubro-agentes' && <header class="section-head lab"><p class="eyebrow">Laboratorio personal</p><h2>Experimentos con agentes de IA</h2></header>}
           <article class="case" id={project.data.slug === 'plataforma-multi-rubro-agentes' ? 'plataforma' : undefined}>
             <div>
               <h3>{project.data.title}</h3>
@@ -81,6 +83,7 @@ const otherProjects = publicProjects
             {project.data.slug === 'hanexa-crm' && <div class="case-visual"><CrmPreview idPrefix="work-crm" /></div>}
             {project.data.slug === 'hanexa-rural' && <div class="case-visual"><RuralPreview idPrefix="work-rural" /></div>}
           </article>
+          </>
           );
         })
       }
@@ -105,6 +108,7 @@ const otherProjects = publicProjects
 </section>
 
 <style>
+  .lab { margin-top: clamp(3rem, 7vw, 6rem); }
   .case-visual { grid-column: 1 / -1; min-width: 0; }
   .points-demo-link { display: inline-block; margin: 0 0 1.5rem; color: var(--accent-ink); text-underline-offset: .3em; }
   .link-note { color: var(--muted); font-size: .75rem; }

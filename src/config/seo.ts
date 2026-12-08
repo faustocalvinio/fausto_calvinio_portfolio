@@ -40,7 +40,7 @@ export const seoConfig = {
       'Construyo productos web, automatizaciones y soluciones con IA, desde la definición del problema hasta la implementación. Explorá mis proyectos y mi experiencia.',
     image: {
       src: '/og.png',
-      alt: 'Fausto Calviño — Software para conectar procesos, equipos y clientes',
+      alt: 'Fausto Calviño — Productos digitales, sistemas de IA y automatizaciones para empresas',
       width: 1200,
       height: 630,
       type: 'image/png',
