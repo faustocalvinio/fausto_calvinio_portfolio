@@ -20,6 +20,7 @@ const projects = (await getCollection('projects')).filter((project) => !project.
 const mainProject = projects.find((project) => project.data.slug === 'hanexa-crm');
 const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 const emailHref = 'mailto:' + seoConfig.author.email;
+const teamEmailHref = emailHref + '?subject=' + encodeURIComponent('Propuesta laboral o colaboración');
 const projectEmailHref = emailHref + '?subject=' + encodeURIComponent(siteConfig.contact.projectEmailSubject);
 ---
 
@@ -29,8 +30,8 @@ const projectEmailHref = emailHref + '?subject=' + encodeURIComponent(siteConfig
     <section class="hero section" id="inicio">
       <div class="container hero-copy">
         <p class="eyebrow">Fausto Calviño · Desarrollo de software</p>
-        <h1>Desarrollo software para conectar <span class="accent">procesos, equipos y clientes.</span></h1>
-        <p class="hero-sub">Construyo productos web, automatizaciones y soluciones con IA, desde la definición del problema hasta la implementación.</p>
+        <h1>Construyo productos digitales, <span class="accent">sistemas de IA y automatizaciones para empresas.</span></h1>
+        <p class="hero-sub">Soy Fausto Calviño, desarrollador de software y creador de Hanexa. Trabajo con equipos para entender cómo operan, diseñar una solución y llevarla a producción.</p>
         <p class="status">{siteConfig.contact.availability}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#proyectos">Ver productos y proyectos</a>
@@ -49,7 +50,7 @@ const projectEmailHref = emailHref + '?subject=' + encodeURIComponent(siteConfig
             <p class="lede">De una consulta a una conversación que el equipo puede continuar.</p>
             <p>Una bandeja para atender, un bot conectado al catálogo y un pipeline para dar seguimiento. Construí el producto desde los flujos de atención hasta la interfaz, los datos y las integraciones.</p>
             <p class="main-case-status">{mainProject.data.status}</p>
-            <a class="case-link" href="/proyectos/hanexa-crm/">Explorar el caso <span aria-hidden="true">→</span></a>
+            <a class="case-link" href="/proyectos/hanexa-crm/">Ver cómo funciona el CRM <span aria-hidden="true">→</span></a>
           </div>
           <ConversationPreview />
         </div>
@@ -118,9 +119,10 @@ const projectEmailHref = emailHref + '?subject=' + encodeURIComponent(siteConfig
       <div class="container about-grid">
         <div class="about-copy">
           <p class="eyebrow">Sobre mí</p><h2>Del problema a un producto que se puede usar</h2>
-          <p class="lede">Soy Fausto Calviño. Desarrollo productos web, integraciones y automatizaciones. Me interesa trabajar en el recorrido completo: entender qué necesita una persona o un equipo, definir cómo resolverlo y construir el sistema que lo hace posible.</p>
-          <p class="lede">Empecé con sitios autogestionables y e-commerce. Hoy esa experiencia convive con productos como Hanexa CRM, puntos y beneficios y Hanexa Rural, además de mi laboratorio de agentes de IA.</p>
-          <p class="lede">Desde mediados de 2021 aprendo de forma autodidacta. Mi base está en React, Next.js, Node.js y bases de datos; la extiendo con Python, n8n e IA aplicada. El aprendizaje acompaña el trabajo de desarrollar, integrar y mantener cada solución.</p>
+          <p class="lede">Empecé a aprender desarrollo por mi cuenta en 2021, creando sitios autogestionables y tiendas online como <a href="/proyectos/battiart/">Battiart</a>, donde integr� un cat�logo de arte digital con pagos por PayPal. Con el tiempo me empezó a interesar lo que pasa después de que alguien hace una consulta o una compra.</p>
+          <p class="lede">En Hanexa trabajo sobre esas preguntas. ¿Cómo sigue una venta cuando cambia la persona que atiende? ¿Cómo registra un comercio un canje y actualiza el saldo del cliente?</p>
+          <p class="eyebrow">En qué estoy trabajando</p>
+          <p class="lede">Estoy desarrollando <a href="/proyectos/hanexa-rural/">Hanexa Rural</a> para consultar campañas, cereal y vencimientos. En mi <a href="/proyectos/plataforma-multi-rubro-agentes/">laboratorio de IA</a> exploro cómo coordinar agentes especializados con Python.</p>
           <div class="about-actions">
             <a class="btn btn-ghost" href={siteConfig.contact.cvPath} target="_blank" rel="noreferrer">Ver CV</a>
             <a class="case-link" href={seoConfig.social.github.url} target="_blank" rel="me noreferrer">Explorar mi código ↗</a>
@@ -128,6 +130,7 @@ const projectEmailHref = emailHref + '?subject=' + encodeURIComponent(siteConfig
         </div>
         <aside class="about-sidebar" aria-label="Experiencia y recorrido">
           <p class="eyebrow">Recorrido</p>
+          <img class="portrait" src="/fotos-mias/frente-hero-compressed.webp" width="452" height="464" loading="lazy" alt="Fausto Calviño" />
           <div class="about-timeline">
             {experience.map((item) => (
               <article class="about-item">
@@ -160,9 +163,10 @@ const projectEmailHref = emailHref + '?subject=' + encodeURIComponent(siteConfig
         <div class="contact-showcase">
           <div class="contact-copy">
             <p class="eyebrow">Contacto</p><h2>¿Qué podemos construir?</h2>
-            <p class="lede">Si necesitás desarrollar un producto, conectar herramientas o mejorar un proceso, contame en qué estás trabajando. También estoy abierto a sumarme a un equipo de desarrollo.</p>
+            <p class="lede">Si tenés un proyecto, contame qué proceso querés mejorar y qué herramientas usás hoy. Si buscás sumar a alguien a tu equipo, escribime sobre el rol y el producto.</p>
             <div class="contact-actions">
-              <a class="btn btn-primary" href={projectEmailHref}>Empecemos por email <span aria-hidden="true">→</span></a>
+              <a class="btn btn-primary" href={projectEmailHref}>Tengo un proyecto <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href={teamEmailHref}>Quiero trabajar con vos</a>
               <a class="btn btn-ghost" href={siteConfig.contact.cvPath} target="_blank" rel="noreferrer">Ver CV</a>
             </div>
           </div>
@@ -180,6 +184,9 @@ const projectEmailHref = emailHref + '?subject=' + encodeURIComponent(siteConfig
 </Layout>
 
 <style>
+  .portrait { display:block; width:min(100%, 17rem); height:auto; margin-bottom:2rem; border-radius:1rem; background:var(--bg-alt); }
+  .contact-actions { flex-wrap:wrap; }
+  .about-copy .lede a { text-decoration:underline; text-underline-offset:.2em; }
   .hero { position: relative; padding-top: clamp(3.5rem, 7vw, 6rem); padding-bottom: clamp(3.5rem, 7vw, 6rem); }
   .hero h1 { max-width: 22ch; margin: 0 0 1.5rem; font-size: clamp(2.65rem, 1.7rem + 3vw, 4.6rem); }
   .hero-sub { max-width: 59ch; }

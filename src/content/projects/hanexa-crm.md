@@ -32,6 +32,14 @@ Me ocupé de definir el producto y sus flujos, construir el dashboard, modelar l
 - **Mensajes y procesamiento.** La persistencia de las conversaciones vive en el backend y PostgreSQL. Los workflows coordinan el procesamiento del bot.
 - **Continuidad de la conversación.** La automatización agrupa mensajes consecutivos e incorpora controles para evitar respuestas desactualizadas.
 
+### Qué pasa si el cliente sigue escribiendo
+
+Imaginá que alguien pregunta por un producto y enseguida agrega el talle y el color. Si el bot procesa cada mensaje por separado, puede pedir información que el cliente ya dio. Por eso el flujo agrupa mensajes consecutivos y comprueba si la respuesta sigue vigente. La contrapartida es una breve espera antes de responder.
+
+También importa quién está atendiendo. Cuando una persona toma la conversación, el cambio tiene que llegar al flujo del bot. Mostrar el nuevo responsable en la bandeja por sí solo dejaría abierta la posibilidad de que ambos contesten.
+
+Separé esas responsabilidades para que el equipo pueda consultar el historial guardado en PostgreSQL aunque cambie la forma de procesar los mensajes en n8n.
+
 ### Lo que muestra este caso
 
 Un producto que conecta interfaz, datos, canales y automatización para una tarea concreta. Las representaciones permiten seguir el recorrido de atención; no representan una promesa de ventas, ahorro de tiempo o volumen de uso.

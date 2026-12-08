@@ -21,9 +21,9 @@ interface SelectedWorksConfig {
 export const selectedWorksConfig: SelectedWorksConfig = {
   id: 'proyectos',
   eyebrow: 'Trabajos seleccionados',
-  title: 'Productos, procesos y decisiones',
+  title: 'Los productos que construyo en Hanexa',
   description:
-    'Una selección de productos propios, software para clientes y exploraciones técnicas. En cada caso, el problema, mi aporte y el estado real.',
+    'Desarrollo tres productos para equipos que atienden consultas, gestionan beneficios o administran un campo. Podés probar Puntos con datos de ejemplo y explorar recorridos simulados del CRM y de Rural.',
   selection: {
     mode: 'manual',
     slugs: [
